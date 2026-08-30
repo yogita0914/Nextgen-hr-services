@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import Logo from "../assets/Logo.png";
-
+import Logo from "../assets/LOGO.png";
 function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-slate-200 bg-gradient-to-br from-slate-300 via-white to-blue-300 px-4 py-14 text-slate-800 sm:px-6 lg:px-8">
