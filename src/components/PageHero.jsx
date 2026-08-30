@@ -2,40 +2,35 @@ import { motion } from "motion/react";
 
 function PageHero({ title, description }) {
   return (
-    <section className="relative overflow-hidden border-b border-slate-800 bg-gradient-to-br from-[#07111f] via-[#0b1930] to-[#07111f] px-6 py-24">
+    <section className="relative overflow-hidden bg-slate-50 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
 
-      <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
+      <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-100 blur-3xl" />
 
-      <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" />
+      <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-indigo-100 blur-3xl" />
 
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.7,
-        }}
-        className="relative mx-auto max-w-7xl"
-      >
 
-        <span className="font-semibold uppercase tracking-[0.2em] text-blue-400">
-          NEXTGEN HR SERVICES
-        </span>
+      <div className="relative mx-auto max-w-4xl text-center">
 
-        <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
-          {title}
-        </h1>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
 
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-          {description}
-        </p>
+          <span className="font-bold uppercase tracking-[0.2em] text-blue-600">
+            NextGen HR Services
+          </span>
 
-      </motion.div>
+          <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base lg:text-lg">
+            {description}
+          </p>
+
+        </motion.div>
+
+      </div>
 
     </section>
   );

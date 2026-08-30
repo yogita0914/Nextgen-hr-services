@@ -3,114 +3,45 @@ import { Link } from "react-router-dom";
 
 function CTA() {
   return (
-    <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section className="px-4 py-14 sm:px-6 sm:py-20">
 
-      {/* =====================================================
-          BACKGROUND DECORATION
-      ===================================================== */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#071a33] px-6 py-10 sm:px-10 md:px-14 md:py-14"
+      >
 
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-100/70 blur-3xl" />
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
 
-      <div className="pointer-events-none absolute -bottom-32 -left-32 h-72 w-72 rounded-full bg-indigo-100/60 blur-3xl" />
+          <div>
 
-      <div className="pointer-events-none absolute -right-32 top-20 h-72 w-72 rounded-full bg-blue-50 blur-3xl" />
-
-
-      {/* =====================================================
-          CTA CARD
-      ===================================================== */}
-
-      <div className="relative mx-auto w-full max-w-7xl">
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.7,
-          }}
-          className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-6 py-12 shadow-xl shadow-blue-100/50 sm:px-10 sm:py-14 lg:px-16 lg:py-16"
-        >
-
-          {/* Decorative Circle */}
-
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border-[40px] border-blue-100/60" />
-
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border-[40px] border-indigo-100/60" />
-
-
-          <div className="relative mx-auto max-w-4xl text-center">
-
-            {/* Eyebrow */}
-
-            <span className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold tracking-[0.18em] text-blue-600 shadow-sm">
-              LET'S CONNECT
-            </span>
-
-
-            {/* Heading */}
-
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Ready to find the right
-              <span className="text-blue-600"> talent?</span>
-            </h2>
-
-
-            {/* Description */}
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-              Whether you are looking to hire exceptional professionals
-              or searching for your next career opportunity, NextGen HR
-              Services is here to help.
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">
+              Let's Work Together
             </p>
 
+            <h2 className="mt-3 max-w-2xl text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
+              Ready to find the right talent?
+            </h2>
 
-            {/* =================================================
-                BUTTONS
-            ================================================= */}
-
-            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-
-              {/* Employer */}
-
-              <Link
-                to="/employers"
-                className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl"
-              >
-                Hire Talent
-                <span className="ml-2">
-                  →
-                </span>
-              </Link>
-
-
-              {/* Candidate */}
-
-              <Link
-                to="/candidates"
-                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:text-blue-600 hover:shadow-lg"
-              >
-                Find a Job
-                <span className="ml-2">
-                  →
-                </span>
-              </Link>
-
-            </div>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+              Tell us about your hiring requirement and our recruitment
+              team will help you find the right professionals.
+            </p>
 
           </div>
 
-        </motion.div>
 
-      </div>
+          <Link
+            to="/employers"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20"
+          >
+            Hire Talent →
+          </Link>
+
+        </div>
+
+      </motion.div>
 
     </section>
   );

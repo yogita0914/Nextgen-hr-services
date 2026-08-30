@@ -1,251 +1,399 @@
-import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import JobCard from "../components/JobCard";
 
-import { jobs } from "../data/jobs";
+const jobs = [
+  {
+    id: "java-developer",
+    title: "Java Developer",
+    experience: "5–8 Years",
+    location: "Bangalore",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for an experienced Java Developer with strong knowledge of Java, Spring Boot, REST APIs and database technologies.",
+  },
+  {
+    id: "react-js-developer",
+    title: "React JS Developer",
+    experience: "3–6 Years",
+    location: "Noida",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a skilled React JS Developer with experience in modern frontend development, JavaScript and responsive UI.",
+  },
+  {
+    id: "full-stack-developer",
+    title: "Full Stack Developer",
+    experience: "4–8 Years",
+    location: "Gurgaon",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Join a technology team as a Full Stack Developer with expertise in frontend, backend APIs and database technologies.",
+  },
+  {
+    id: "servicenow-developer",
+    title: "ServiceNow Developer",
+    experience: "4–8 Years",
+    location: "Hyderabad",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Opportunity for an experienced ServiceNow professional with strong platform development and implementation expertise.",
+  },
+  {
+    id: "qa-automation-engineer",
+    title: "QA Automation Engineer",
+    experience: "3–7 Years",
+    location: "Pune",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Seeking an automation testing professional with experience in Selenium, Java, API testing and automation frameworks.",
+  },
+  {
+    id: "manual-testing-engineer",
+    title: "Manual Testing Engineer",
+    experience: "2–5 Years",
+    location: "Chennai",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a Manual Testing professional with strong knowledge of test cases, defect management and software testing processes.",
+  },
+  {
+    id: "node-js-developer",
+    title: "Node.js Developer",
+    experience: "3–6 Years",
+    location: "Mumbai",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a Node.js Developer with experience in backend development, REST APIs, Express.js and database technologies.",
+  },
+  {
+    id: "devops-engineer",
+    title: "DevOps Engineer",
+    experience: "4–8 Years",
+    location: "Bangalore",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Seeking a DevOps Engineer with experience in CI/CD, cloud platforms, containers and automation tools.",
+  },
+  {
+    id: "aws-cloud-engineer",
+    title: "AWS Cloud Engineer",
+    experience: "3–7 Years",
+    location: "Hyderabad",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Opportunity for a Cloud Engineer with strong AWS knowledge and experience in cloud infrastructure and deployment.",
+  },
+  {
+    id: "data-analyst",
+    title: "Data Analyst",
+    experience: "2–5 Years",
+    location: "Noida",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a Data Analyst with strong analytical skills and experience with SQL, Excel, dashboards and reporting.",
+  },
+  {
+    id: "business-analyst",
+    title: "Business Analyst",
+    experience: "3–6 Years",
+    location: "Gurgaon",
+    category: "Professional Services",
+    type: "Full Time",
+    description:
+      "Seeking a Business Analyst who can understand business requirements and translate them into effective solutions.",
+  },
+  {
+    id: "ui-ux-designer",
+    title: "UI/UX Designer",
+    experience: "2–5 Years",
+    location: "Pune",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a creative UI/UX Designer with experience in user research, wireframes, prototypes and modern design systems.",
+  },
+  {
+    id: "python-developer",
+    title: "Python Developer",
+    experience: "3–6 Years",
+    location: "Bangalore",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a Python Developer with experience in application development, APIs, frameworks and database technologies.",
+  },
+  {
+    id: "dot-net-developer",
+    title: ".NET Developer",
+    experience: "3–7 Years",
+    location: "Noida",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Seeking a .NET Developer with experience in C#, ASP.NET, Web APIs and enterprise application development.",
+  },
+  {
+    id: "software-developer",
+    title: "Software Developer",
+    experience: "2–6 Years",
+    location: "Delhi NCR",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Join our client technology team as a Software Developer and work on scalable business applications.",
+  },
+  {
+    id: "frontend-developer",
+    title: "Frontend Developer",
+    experience: "2–5 Years",
+    location: "Remote",
+    category: "IT",
+    type: "Full Time",
+    description:
+      "Looking for a Frontend Developer with strong knowledge of HTML, CSS, JavaScript and modern frontend frameworks.",
+  },
+  {
+    id: "sales-executive",
+    title: "Sales Executive",
+    experience: "1–4 Years",
+    location: "Delhi NCR",
+    category: "Non-IT",
+    type: "Full Time",
+    description:
+      "Opportunity for a motivated sales professional with strong communication and customer relationship skills.",
+  },
+  {
+    id: "hr-executive",
+    title: "HR Executive",
+    experience: "1–4 Years",
+    location: "Noida",
+    category: "Non-IT",
+    type: "Full Time",
+    description:
+      "Looking for an HR professional to support recruitment, employee coordination and HR operations.",
+  },
+  {
+    id: "recruitment-specialist",
+    title: "Recruitment Specialist",
+    experience: "2–5 Years",
+    location: "Gurgaon",
+    category: "HR",
+    type: "Full Time",
+    description:
+      "Seeking a recruitment professional with experience in sourcing, screening, interviewing and candidate management.",
+  },
+  {
+    id: "technical-recruiter",
+    title: "Technical Recruiter",
+    experience: "2–6 Years",
+    location: "Noida",
+    category: "HR",
+    type: "Full Time",
+    description:
+      "Looking for a Technical Recruiter with experience in IT hiring, candidate sourcing and end-to-end recruitment.",
+  },
+];
 
 function Jobs() {
-
-  const [search, setSearch] = useState("");
-
-  const [location, setLocation] = useState("All");
-
-  const [experience, setExperience] = useState("All");
-
-
-  const filteredJobs = useMemo(() => {
-
-    return jobs.filter((job) => {
-
-      const searchText = search.toLowerCase();
-
-      const matchesSearch =
-        job.title.toLowerCase().includes(searchText) ||
-        job.company.toLowerCase().includes(searchText) ||
-        job.skills.some((skill) =>
-          skill.toLowerCase().includes(searchText)
-        );
-
-      const matchesLocation =
-        location === "All" ||
-        job.location === location;
-
-      const matchesExperience =
-        experience === "All" ||
-        job.experience === experience;
-
-      return (
-        matchesSearch &&
-        matchesLocation &&
-        matchesExperience
-      );
-
-    });
-
-  }, [search, location, experience]);
-
-
   return (
-    <main>
+    <main className="bg-white">
 
       <PageHero
-        title="Find Your Next Opportunity"
-        description="Explore career opportunities with leading organizations and take the next step in your career."
+        title="Explore your next career opportunity."
+        description="Discover open positions and find opportunities that match your skills and experience."
       />
 
+      {/* JOBS SECTION */}
 
-      {/* SEARCH SECTION */}
-
-      <section className="border-b border-slate-800 bg-[#091525] px-6 py-10">
+      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
 
         <div className="mx-auto max-w-7xl">
 
-          <div className="rounded-2xl border border-slate-800 bg-[#0f1c2e] p-5 md:p-6">
+          {/* HEADER */}
 
-            <div className="grid gap-4 lg:grid-cols-[2fr_1fr_1fr_auto]">
+          <div className="mx-auto max-w-2xl text-center">
 
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
+              CURRENT OPENINGS
+            </p>
 
-              {/* SEARCH */}
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              Find the right opportunity
+            </h2>
 
-              <div className="relative">
+            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+              Explore our latest job openings and take the next step
+              towards your career goals.
+            </p>
 
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600">
-                  🔍
-                </span>
+          </div>
 
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Job title, skills or keyword"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3.5 pl-11 pr-4 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-500"
-                />
+          {/* JOB COUNT */}
 
-              </div>
+          <div className="mt-10 flex justify-center">
 
+            <div className="rounded-full border border-blue-100 bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm">
 
-              {/* LOCATION */}
+              <span className="text-blue-600">
+                {jobs.length}+
+              </span>{" "}
+              Open Positions
 
-              <select
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3.5 text-sm text-slate-300 outline-none focus:border-blue-500"
-              >
+            </div>
 
-                <option value="All">
-                  All Locations
-                </option>
+          </div>
 
-                <option value="Gurgaon">
-                  Gurgaon
-                </option>
+          {/* JOB CARDS */}
 
-                <option value="Bangalore">
-                  Bangalore
-                </option>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
-                <option value="Noida">
-                  Noida
-                </option>
+            {jobs.map((job, index) => (
 
-                <option value="Delhi">
-                  Delhi
-                </option>
-
-                <option value="Pune">
-                  Pune
-                </option>
-
-              </select>
-
-
-              {/* EXPERIENCE */}
-
-              <select
-                value={experience}
-                onChange={(e) => setExperience(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3.5 text-sm text-slate-300 outline-none focus:border-blue-500"
-              >
-
-                <option value="All">
-                  All Experience
-                </option>
-
-                <option value="1 - 3 Years">
-                  1 - 3 Years
-                </option>
-
-                <option value="2 - 4 Years">
-                  2 - 4 Years
-                </option>
-
-                <option value="2 - 5 Years">
-                  2 - 5 Years
-                </option>
-
-                <option value="3 - 6 Years">
-                  3 - 6 Years
-                </option>
-
-              </select>
-
-
-              {/* RESET */}
-
-              <button
-                onClick={() => {
-                  setSearch("");
-                  setLocation("All");
-                  setExperience("All");
+              <motion.article
+                key={job.id}
+                initial={{
+                  opacity: 0,
+                  y: 25,
                 }}
-                className="rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  margin: "-50px",
+                }}
+                transition={{
+                  duration: 0.4,
+                  delay: (index % 6) * 0.05,
+                }}
+                whileHover={{
+                  y: -7,
+                }}
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:border-blue-300 hover:shadow-xl sm:p-6"
               >
-                Reset
-              </button>
 
-            </div>
+                {/* TOP */}
 
-          </div>
+                <div className="flex items-start justify-between gap-3">
 
-        </div>
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl transition-all duration-300 group-hover:bg-blue-600">
+                    <span className="transition-transform duration-300 group-hover:scale-110">
+                      💼
+                    </span>
+                  </div>
 
-      </section>
+                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-600 sm:text-xs">
+                    {job.type}
+                  </span>
 
+                </div>
 
-      {/* JOB LIST */}
+                {/* TITLE */}
 
-      <section className="bg-[#07111f] px-6 py-20">
+                <h2 className="mt-6 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-600 sm:text-xl">
+                  {job.title}
+                </h2>
 
-        <div className="mx-auto max-w-7xl">
+                {/* DETAILS */}
 
+                <div className="mt-4 flex flex-wrap gap-2">
 
-          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                  <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+                    {job.experience}
+                  </span>
 
-            <div>
+                  <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+                    📍 {job.location}
+                  </span>
 
-              <p className="text-sm text-slate-500">
-                Explore available opportunities
-              </p>
+                  <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-600">
+                    {job.category}
+                  </span>
 
-              <h2 className="mt-1 text-2xl font-bold text-white">
-                {filteredJobs.length} Jobs Available
-              </h2>
+                </div>
 
-            </div>
+                {/* DESCRIPTION */}
 
-          </div>
+                <p className="mt-5 flex-1 text-sm leading-6 text-slate-600">
+                  {job.description}
+                </p>
 
+                {/* BUTTON */}
 
-          {filteredJobs.length > 0 ? (
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-              {filteredJobs.map((job, index) => (
-
-                <motion.div
-                  key={job.id}
-                  initial={{
-                    opacity: 0,
-                    y: 20,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    delay: index * 0.05,
-                  }}
+                <Link
+                  to={`/jobs/${job.id}`}
+                  className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-100"
                 >
+                  View Job Details
+                  <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
 
-                  <JobCard job={job} />
+              </motion.article>
 
-                </motion.div>
+            ))}
 
-              ))}
+          </div>
 
-            </div>
+          {/* CANDIDATE CTA */}
 
-          ) : (
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
+            className="mt-14 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 p-7 text-white shadow-xl sm:p-10"
+          >
 
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-[#0f1c2e] px-6 py-20 text-center">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
 
-              <div className="text-5xl">
-                🔎
+              <div>
+
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-100">
+                  CAN'T FIND THE RIGHT ROLE?
+                </p>
+
+                <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+                  Let opportunities find you.
+                </h2>
+
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-blue-100">
+                  Submit your profile and resume. Our recruitment team
+                  will consider you for relevant future opportunities.
+                </p>
+
               </div>
 
-              <h3 className="mt-5 text-xl font-bold text-white">
-                No jobs found
-              </h3>
-
-              <p className="mt-2 text-slate-500">
-                Try changing your search or filters.
-              </p>
+              <Link
+                to="/candidates"
+                className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-blue-600 transition-all hover:-translate-y-1 hover:bg-slate-100"
+              >
+                Submit Your Resume →
+              </Link>
 
             </div>
 
-          )}
+          </motion.div>
 
         </div>
 

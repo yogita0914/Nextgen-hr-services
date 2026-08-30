@@ -1,14 +1,45 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CTA from "../components/CTA";
 
+const highlights = [
+  {
+    number: "01",
+    title: "Quality First",
+    description:
+      "We focus on relevant, reliable and quality talent that matches the actual needs of organizations.",
+  },
+  {
+    number: "02",
+    title: "Quick & Responsive",
+    description:
+      "Our recruitment approach is built around quick communication, efficient sourcing and timely support.",
+  },
+  {
+    number: "03",
+    title: "People Focused",
+    description:
+      "We believe successful recruitment is about creating meaningful connections between people and businesses.",
+  },
+];
+
+const expertise = [
+  "Technology",
+  "Banking & Financial Services",
+  "Healthcare",
+  "Engineering",
+  "Telecom",
+  "Professional Services",
+];
+
 function About() {
   return (
-    <div className="bg-white text-slate-900">
+    <main className="overflow-hidden bg-white">
 
-      {/* =====================================================
+      {/* =========================
           PAGE HERO
-      ===================================================== */}
+      ========================= */}
 
       <PageHero
         title="About NextGen HR Services"
@@ -16,399 +47,214 @@ function About() {
       />
 
 
-      {/* =====================================================
-          ABOUT INTRO
-      ===================================================== */}
+      {/* =========================
+          WHO WE ARE
+      ========================= */}
 
-      <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+      <section className="relative px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
 
-        {/* Soft Background Decoration */}
+        {/* Soft Background Glow */}
 
-        <div className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
+        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
 
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-indigo-100/50 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-indigo-100/50 blur-3xl" />
 
-
-        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
-
-
-          {/* =================================================
-              LEFT CONTENT
-          ================================================= */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -30,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.7,
-            }}
-          >
-
-            {/* Eyebrow */}
-
-            <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold tracking-[0.18em] text-blue-600">
-              WHO WE ARE
-            </span>
-
-
-            {/* Heading */}
-
-            <h2 className="mt-5 max-w-3xl text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
-
-              Your recruitment partner for the{" "}
-
-              <span className="text-blue-600">
-                next generation
-              </span>{" "}
-
-              of work.
-
-            </h2>
-
-
-            {/* Content */}
-
-            <div className="mt-6 max-w-3xl space-y-5">
-
-              <p className="text-base leading-8 text-slate-600 sm:text-lg">
-                NextGen HR Services is focused on delivering practical,
-                responsive and quality-driven recruitment solutions for
-                organizations across technology and other professional
-                domains.
-              </p>
-
-
-              <p className="text-base leading-8 text-slate-600 sm:text-lg">
-                We work closely with organizations to understand their
-                hiring needs and connect them with professionals who can
-                contribute to their growth.
-              </p>
-
-
-              <p className="text-base leading-8 text-slate-600 sm:text-lg">
-                Our approach combines industry understanding, candidate
-                sourcing and a commitment to creating meaningful
-                connections between businesses and talent.
-              </p>
-
-            </div>
-
-
-            {/* =================================================
-                HIGHLIGHTS
-            ================================================= */}
-
-            <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
-
-              <Highlight
-                number="01"
-                title="Understand"
-                text="We understand your hiring needs."
-              />
-
-              <Highlight
-                number="02"
-                title="Connect"
-                text="We connect businesses with talent."
-              />
-
-              <Highlight
-                number="03"
-                title="Deliver"
-                text="We focus on quality hiring outcomes."
-              />
-
-            </div>
-
-          </motion.div>
-
-
-          {/* =================================================
-              MISSION / VISION CARD
-          ================================================= */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.7,
-              delay: 0.1,
-            }}
-            className="relative"
-          >
-
-            {/* Card Glow */}
-
-            <div className="absolute inset-0 rounded-3xl bg-blue-100 blur-2xl" />
-
-
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8">
-
-
-              {/* Card Header */}
-
-              <div className="mb-8 flex items-center justify-between">
-
-                <div className="flex gap-2">
-
-                  <span className="h-3 w-3 rounded-full bg-blue-600" />
-
-                  <span className="h-3 w-3 rounded-full bg-slate-300" />
-
-                  <span className="h-3 w-3 rounded-full bg-slate-200" />
-
-                </div>
-
-
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  NextGen HR
-                </span>
-
-              </div>
-
-
-              {/* =================================================
-                  MISSION
-              ================================================= */}
-
-              <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-6">
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-2xl shadow-lg shadow-blue-200">
-                  🎯
-                </div>
-
-
-                <h3 className="mt-5 text-2xl font-bold text-slate-900">
-                  Our Mission
-                </h3>
-
-
-                <p className="mt-4 leading-7 text-slate-600">
-                  Connect the right people with the right opportunities
-                  through thoughtful, responsive and quality-driven
-                  recruitment.
-                </p>
-
-              </div>
-
-
-              {/* Divider */}
-
-              <div className="my-7 h-px bg-slate-200" />
-
-
-              {/* =================================================
-                  VISION
-              ================================================= */}
-
-              <div>
-
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
-                  OUR VISION
-                </p>
-
-
-                <p className="mt-3 leading-7 text-slate-600">
-                  To build lasting relationships between organizations
-                  and professionals while helping businesses grow with
-                  the right talent.
-                </p>
-
-              </div>
-
-            </div>
-
-          </motion.div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          WHAT WE DO
-      ===================================================== */}
-
-      <section className="relative overflow-hidden border-y border-slate-100 bg-slate-50 px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-
-        {/* Background Decoration */}
-
-        <div className="pointer-events-none absolute -right-32 top-0 h-72 w-72 rounded-full bg-blue-100/70 blur-3xl" />
-
-        <div className="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-indigo-100/60 blur-3xl" />
-
-
-        <div className="relative mx-auto w-full max-w-7xl">
-
-
-          {/* Section Heading */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 25,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.6,
-            }}
-            className="mx-auto max-w-3xl text-center"
-          >
-
-            <span className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold tracking-[0.18em] text-blue-600 shadow-sm">
-              WHAT WE DO
-            </span>
-
-
-            <h2 className="mt-5 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
-
-              Helping organizations build{" "}
-
-              <span className="text-blue-600">
-                stronger teams.
-              </span>
-
-            </h2>
-
-
-            <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-              From permanent hiring to contract staffing and executive
-              search, our recruitment solutions are designed around the
-              specific needs of every organization.
-            </p>
-
-          </motion.div>
-
-
-          {/* =================================================
-              SERVICE CARDS
-          ================================================= */}
-
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-            <InfoCard
-              icon="💡"
-              title="Industry Understanding"
-              text="We understand hiring requirements across technology and professional domains."
-            />
-
-
-            <InfoCard
-              icon="🤝"
-              title="Candidate Focus"
-              text="We create meaningful opportunities for candidates and help professionals move forward in their careers."
-            />
-
-
-            <InfoCard
-              icon="⚡"
-              title="Responsive Hiring"
-              text="Our recruitment approach focuses on speed, communication, transparency and quality."
-            />
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          WHY NEXTGEN
-      ===================================================== */}
-
-      <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
-
+        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
 
           {/* LEFT */}
 
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -25,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
           >
 
-            <span className="text-xs font-bold tracking-[0.2em] text-blue-600">
-              WHY NEXTGEN HR
+            <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-xs">
+              Who We Are
             </span>
 
-
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-              Recruitment built around people and possibilities.
+            <h2 className="mt-5 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              Your recruitment partner for the{" "}
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                next generation of work.
+              </span>
             </h2>
 
-
-            <p className="mt-5 leading-8 text-slate-600">
-              We believe recruitment is more than simply filling a
-              position. It is about understanding people, businesses
-              and opportunities to create connections that can make a
-              real difference.
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+              NextGen HR Services is focused on delivering practical,
+              responsive and quality-driven recruitment solutions for
+              organizations across technology and other professional
+              domains.
             </p>
+
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+              We work closely with employers to understand their
+              requirements, identify the right talent and create
+              meaningful opportunities for professionals.
+            </p>
+
+            <Link
+              to="/services"
+              className="mt-7 inline-flex items-center rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-blue-600 hover:shadow-blue-200"
+            >
+              Explore Our Services →
+            </Link>
 
           </motion.div>
 
 
-          {/* RIGHT */}
+          {/* RIGHT MISSION CARD */}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, x: 35, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7 }}
+            className="relative"
+          >
 
-            <WhyCard
-              number="01"
-              title="Quality"
-              text="Focused on relevant and capable talent."
-            />
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-r from-blue-100 to-indigo-100 opacity-70 blur-xl" />
 
-            <WhyCard
-              number="02"
-              title="Trust"
-              text="Transparent communication with clients and candidates."
-            />
+            <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-2 shadow-xl">
 
-            <WhyCard
-              number="03"
-              title="Speed"
-              text="Responsive recruitment support when you need it."
-            />
+              <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 p-7 text-white sm:p-9">
 
-            <WhyCard
-              number="04"
-              title="Partnership"
-              text="Building long-term relationships, not just placements."
-            />
+                {/* Decorative Circle */}
+
+                <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-white/10" />
+
+                <div className="absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-white/10 blur-xl" />
+
+
+                <div className="relative">
+
+                  <div className="flex items-center justify-between">
+
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-100">
+                      Our Mission
+                    </span>
+
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-xl backdrop-blur-sm">
+                      ✦
+                    </div>
+
+                  </div>
+
+                  <h3 className="mt-7 text-2xl font-bold leading-tight sm:text-3xl">
+                    Connecting people with possibilities.
+                  </h3>
+
+                  <p className="mt-5 text-sm leading-7 text-blue-50 sm:text-base">
+                    Our mission is to make recruitment simpler, faster
+                    and more meaningful for both organizations and
+                    candidates.
+                  </p>
+
+
+                  <div className="mt-8 grid grid-cols-2 gap-3">
+
+                    <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+                      <p className="text-2xl font-bold">01</p>
+                      <p className="mt-1 text-xs text-blue-100">
+                        Right Talent
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+                      <p className="text-2xl font-bold">02</p>
+                      <p className="mt-1 text-xs text-blue-100">
+                        Right Opportunity
+                      </p>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================
+          OUR APPROACH
+      ========================= */}
+
+      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mx-auto max-w-2xl text-center">
+
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
+              WHY NEXTGEN
+            </span>
+
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              What makes us different?
+            </h2>
+
+            <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base">
+              We combine recruitment expertise, industry understanding
+              and a people-first approach to create better hiring
+              experiences.
+            </p>
+
+          </div>
+
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+
+            {highlights.map((item, index) => (
+
+              <motion.div
+                key={item.number}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                }}
+                whileHover={{ y: -8 }}
+                className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-xl sm:p-8"
+              >
+
+                {/* Number */}
+
+                <span className="absolute right-6 top-4 text-6xl font-black text-slate-100 transition-colors duration-300 group-hover:text-blue-50">
+                  {item.number}
+                </span>
+
+
+                <div className="relative">
+
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-sm font-bold text-blue-600 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                    {item.number}
+                  </div>
+
+                  <h3 className="mt-6 text-xl font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-600">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-6 h-1 w-8 rounded-full bg-blue-600 transition-all duration-300 group-hover:w-16" />
+
+                </div>
+
+              </motion.div>
+
+            ))}
 
           </div>
 
@@ -417,149 +263,131 @@ function About() {
       </section>
 
 
-      {/* =====================================================
+      {/* =========================
+          OUR EXPERTISE
+      ========================= */}
+
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+
+            <div>
+
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
+                OUR EXPERTISE
+              </span>
+
+              <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
+                Industry knowledge that helps us find the right fit.
+              </h2>
+
+              <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base">
+                Our recruitment team understands the talent
+                requirements of multiple industries and professional
+                domains.
+              </p>
+
+            </div>
+
+
+            <div className="grid gap-3 sm:grid-cols-2">
+
+              {expertise.map((item, index) => (
+
+                <motion.div
+                  key={item}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    delay: index * 0.06,
+                  }}
+                  whileHover={{ x: 5 }}
+                  className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:border-blue-300 hover:shadow-lg"
+                >
+
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-600 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                    →
+                  </div>
+
+                  <span className="text-sm font-semibold text-slate-800 sm:text-base">
+                    {item}
+                  </span>
+
+                </motion.div>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================
+          FINAL MESSAGE
+      ========================= */}
+
+      <section className="px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-7 sm:p-10 lg:p-14"
+        >
+
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+
+            <div>
+
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+                LET'S BUILD TOGETHER
+              </p>
+
+              <h2 className="mt-3 max-w-2xl text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+                Great teams start with the right people.
+              </h2>
+
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+                Whether you are looking to hire exceptional talent or
+                searching for your next career opportunity, NextGen HR
+                Services is here to help.
+              </p>
+
+            </div>
+
+            <div className="shrink-0">
+
+              <Link
+                to="/candidates"
+                className="inline-flex rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
+              >
+                Explore Opportunities →
+              </Link>
+
+            </div>
+
+          </div>
+
+        </motion.div>
+
+      </section>
+
+
+      {/* =========================
           CTA
-      ===================================================== */}
+      ========================= */}
 
       <CTA />
 
-    </div>
+    </main>
   );
 }
-
-
-/* ===========================================================
-   HIGHLIGHT CARD
-=========================================================== */
-
-function Highlight({
-  number,
-  title,
-  text,
-}) {
-  return (
-    <motion.div
-      whileHover={{
-        y: -4,
-      }}
-      transition={{
-        duration: 0.2,
-      }}
-      className="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:border-blue-200 hover:bg-blue-50/50"
-    >
-
-      <span className="text-xs font-bold text-blue-600">
-        {number}
-      </span>
-
-
-      <h4 className="mt-2 font-semibold text-slate-900">
-        {title}
-      </h4>
-
-
-      <p className="mt-1 text-xs leading-5 text-slate-500">
-        {text}
-      </p>
-
-    </motion.div>
-  );
-}
-
-
-/* ===========================================================
-   INFO CARD
-=========================================================== */
-
-function InfoCard({
-  icon,
-  title,
-  text,
-}) {
-  return (
-    <motion.div
-      whileHover={{
-        y: -8,
-      }}
-      transition={{
-        duration: 0.25,
-      }}
-      className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/50 sm:p-8"
-    >
-
-      {/* Icon */}
-
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl transition duration-300 group-hover:scale-105 group-hover:bg-blue-600">
-        {icon}
-      </div>
-
-
-      {/* Title */}
-
-      <h3 className="mt-6 text-xl font-bold text-slate-900">
-        {title}
-      </h3>
-
-
-      {/* Text */}
-
-      <p className="mt-3 leading-7 text-slate-600">
-        {text}
-      </p>
-
-
-      {/* Bottom Line */}
-
-      <div className="mt-6 h-1 w-10 rounded-full bg-blue-600 transition-all duration-300 group-hover:w-20" />
-
-    </motion.div>
-  );
-}
-
-
-/* ===========================================================
-   WHY CARD
-=========================================================== */
-
-function WhyCard({
-  number,
-  title,
-  text,
-}) {
-  return (
-    <motion.div
-      whileHover={{
-        y: -5,
-      }}
-      transition={{
-        duration: 0.2,
-      }}
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-lg"
-    >
-
-      <div className="flex items-center justify-between">
-
-        <span className="text-sm font-bold text-blue-600">
-          {number}
-        </span>
-
-        <span className="h-2 w-2 rounded-full bg-blue-600" />
-
-      </div>
-
-
-      <h3 className="mt-5 font-bold text-slate-900">
-        {title}
-      </h3>
-
-
-      <p className="mt-2 text-sm leading-6 text-slate-500">
-        {text}
-      </p>
-
-    </motion.div>
-  );
-}
-
 
 export default About;
